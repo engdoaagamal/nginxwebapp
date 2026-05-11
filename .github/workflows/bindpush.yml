@@ -1,29 +1,27 @@
 name: Build and Push Docker Image
 run-name: Build and Push Docker Image to Docker Hub
+
 on:
   push:
-    workflow_dispatch:
-      
+  workflow_dispatch:
+
 jobs:
   build-and-push:
     runs-on: ubuntu-latest
+
     steps:
-       - name: Checkout code
-           uses: actions/checkout@v6           
-       - name: Checkout code
-         uses: actions/checkout@v2
-       - name: Login to Docker Hub
-           uses: docker/login-action@v4
-           with:
-            username: ${{ engdoaagamal}}
-             password: ${{ secrets.DOCKER_CREDATIOAL }}
-       -
-        name: Build and push
-        uses: docker/build-push-action@v7
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Login to Docker Hub
+        uses: docker/login-action@v3
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_CREDENTIAL }}
+
+      - name: Build and Push Docker Image
+        uses: docker/build-push-action@v6
         with:
           context: .
           push: true
-          tags: engdoaagamal/nginxwebapp:V1
-
-
-        
+          tags: engdoaagamal/nginxwebapp:v1
